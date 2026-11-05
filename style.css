@@ -1,50 +1,53 @@
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    font-family: open sans, sans-serif;
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family:
+    open sans,
+    sans-serif;
 }
 
-ul,ol{
-    padding-left: 30px;
+ul,
+ol {
+  padding-left: 30px;
 }
 
-.recept__content{
-    width: 90%;
-    margin: 0 auto;
+.recept__content {
+  width: 90%;
+  margin: 0 auto;
 }
 
-.recept__image{
+.recept__image {
   display: block;
   object-fit: cover;
   width: 100%;
   height: 35vh;
 }
-.recept__intro{
+.recept__intro {
   margin: 30px 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.recept__intro h1{
-  color: #A10000;
+.recept__intro h1 {
+  color: #a10000;
   font-size: 28px;
 }
 
-.recept__intro p{
-  background-color: #EBEBEB;
+.recept__intro p {
+  background-color: #ebebeb;
   padding: 16px;
 }
 
-.recept__ingredients{
+.recept__ingredients {
   margin: 30px 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.recept__instructions{
+.recept__instructions {
   margin: 30px 0;
   display: flex;
   flex-direction: column;
@@ -58,20 +61,20 @@ ul,ol{
   gap: 20px;
 }
 
-.recept__serving{
+.recept__serving {
   margin: 30px 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.recept__serving--images{
+.recept__serving--images {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
 }
 
-.recept__serving--images img{
+.recept__serving--images img {
   flex: 1 1 350px;
   min-width: 0;
   max-width: 100%;

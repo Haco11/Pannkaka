@@ -2,9 +2,42 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family:
-    open sans,
-    sans-serif;
+  font-family: "Open Sans", sans-serif;
+}
+
+body {
+  background-color: rgb(161 0 0 / 30%);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 0 16px 40px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  border: 2px solid #000;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+main {
+  width: 100%;
+  max-width: 1000px;
+  min-width: 0;
+  background-color: #fff;
+  padding-bottom: 1px;
 }
 
 ul,
@@ -23,6 +56,7 @@ ol {
   width: 100%;
   height: 35vh;
 }
+
 .recept__intro {
   margin: 30px 0;
   display: flex;
@@ -40,14 +74,31 @@ ol {
   padding: 16px;
 }
 
-.recept__ingredients {
+.recept__info {
   margin: 30px 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.recept__instructions {
+.recept__facts {
+  display: flex;
+  gap: 20px 30px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.recept__facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recept__facts dt {
+  font-weight: bold;
+}
+
+.recept__ingredients {
   margin: 30px 0;
   display: flex;
   flex-direction: column;
@@ -56,6 +107,20 @@ ol {
 
 .recept__ingredients ul,
 .recept__instructions ol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recept__ingredients label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.recept__instructions {
+  margin: 30px 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -74,9 +139,49 @@ ol {
   flex-wrap: wrap;
 }
 
-.recept__serving--images img {
+.recept__serving--images figure {
   flex: 1 1 350px;
   min-width: 0;
-  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recept__serving--images img {
+  display: block;
+  width: 100%;
+  height: auto;
   object-fit: cover;
+}
+
+.recept__ingredients ul {
+  list-style: none;
+  padding-left: 0;
+  gap: 16px;
+}
+
+.recept__ingredients label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.recept__ingredients input:checked + span {
+  text-decoration: line-through;
+  color: #595959;
+}
+
+@media (max-width: 1024px) {
+  body {
+    padding: 0 8px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    background-color: #fff;
+    padding: 0;
+  }
 }

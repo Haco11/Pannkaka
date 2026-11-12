@@ -1,10 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 :root {
   --color-primary: #a10000;
   --color-background: rgb(161 0 0 / 30%);
   --color-white: #fff;
   --color-text: #222;
   --color-muted: #ebebeb;
-  --font-primary: "Open Sans", sans-serif;
+  --font-primary: "Fira Sans Condensed", system-ui, sans-serif;
 
   --size-sm: 1rem;
   --size-md: 1.5rem;
@@ -21,9 +22,10 @@ body {
   min-height: 100vh;
   padding: 0 0 3rem;
   font-family: var(--font-primary);
+  font-weight: 400;
+  font-style: normal;
 }
 
-/* Accessibility */
 .skip-link {
   position: absolute;
   top: -100px;

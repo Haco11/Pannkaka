@@ -1,187 +1,202 @@
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  font-family: "Open Sans", sans-serif;
+:root {
+  --color-primary: #a10000;
+  --color-background: rgb(161 0 0 / 30%);
+  --color-white: #fff;
+  --color-text: #222;
+  --color-muted: #595959;
+  --color-surface: #ebebeb;
+  --color-focus: #005fcc;
+
+  --font-primary: "Open Sans", sans-serif;
+
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+
+  --container-width: 1000px;
 }
 
 body {
-  background-color: rgb(161 0 0 / 30%);
+  background-color: var(--color-background);
+  color: var(--color-text);
   display: flex;
   justify-content: center;
   min-height: 100vh;
-  padding: 0 16px 40px;
+  padding: 0 0 3rem;
+  font-family: var(--font-primary);
 }
 
-/* Skip link */
+/* Accessibility */
 .skip-link {
   position: absolute;
   top: -100px;
   left: 1rem;
   z-index: 1000;
-
-  padding: 0.75rem 1.5rem;
-  background: #fff;
-  color: #000;
+  padding: 12px 24px;
+  background-color: var(--color-white);
+  color: var(--color-text);
   font-weight: 700;
-  border: 2px solid #000;
+  border: 2px solid var(--color-text);
   border-radius: 4px;
+
+  &:focus {
+    top: 1rem;
+  }
+
+  &:hover {
+    background-color: var(--color-surface);
+  }
 }
 
-.skip-link:focus {
-  top: 1rem;
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Recipe container */
+.recept {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--container-width);
+  min-width: 0;
+  background-color: var(--color-white);
 }
 
 main {
   width: 100%;
-  max-width: 1000px;
   min-width: 0;
-  background-color: #fff;
-  padding-bottom: 1px;
-}
-
-ul,
-ol {
-  padding-left: 30px;
 }
 
 .recept__content {
   width: 90%;
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
+/* Lists */
+ul,
+ol {
+  padding-left: var(--spacing-lg);
+}
+
+/* Hero image */
 .recept__image {
   display: block;
-  object-fit: cover;
   width: 100%;
   height: 35vh;
+  object-fit: cover;
 }
 
+/* Shared section styles */
+.recept__intro,
+.recept__info,
+.recept__ingredients,
+.recept__instructions,
+.recept__serving {
+  margin-block: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Introduction */
 .recept__intro {
-  margin: 30px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+  h1 {
+    color: var(--color-primary);
+    font-size: 28px;
+  }
 
-.recept__intro h1 {
-  color: #a10000;
-  font-size: 28px;
-}
-
-.recept__intro p {
-  background-color: #ebebeb;
-  padding: 16px;
-}
-
-.recept__info {
-  margin: 30px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  p {
+    background-color: var(--color-surface);
+    padding: 16px;
+  }
 }
 
 .recept__facts {
   display: flex;
-  gap: 20px 30px;
   flex-wrap: wrap;
   justify-content: space-between;
-}
+  gap: var(--spacing-md) var(--spacing-lg);
 
-.recept__facts > div {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
 
-.recept__facts dt {
-  font-weight: bold;
-}
-
-.recept__ingredients {
-  margin: 30px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  dt {
+    font-weight: 700;
+  }
 }
 
 .recept__ingredients ul,
 .recept__instructions ol {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--spacing-md);
 }
 
-.recept__ingredients label {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  cursor: pointer;
-}
+.recept__ingredients {
+  ul {
+    list-style: none;
+    padding-left: 0;
+    gap: 16px;
+  }
 
-.recept__instructions {
-  margin: 30px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+    cursor: pointer;
 
-.recept__serving {
-  margin: 30px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  input {
+    accent-color: var(--color-primary);
+  }
+
+  li:has(input:checked) span {
+    text-decoration: line-through;
+    color: var(--color-muted);
+  }
 }
 
 .recept__serving--images {
   display: flex;
-  gap: 20px;
   flex-wrap: wrap;
+  gap: var(--spacing-md);
+
+  figure {
+    flex: 1 1 350px;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
 }
 
-.recept__serving--images figure {
-  flex: 1 1 350px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.recept__serving--images img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-.recept__ingredients ul {
-  list-style: none;
-  padding-left: 0;
-  gap: 16px;
-}
-
-.recept__ingredients label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 32px;
-  cursor: pointer;
-}
-
-.recept__ingredients input:checked + span {
-  text-decoration: line-through;
-  color: #595959;
-}
-
+/* Responsive */
 @media (max-width: 1024px) {
   body {
-    padding: 0 8px 24px;
+    padding: 0 0.5rem 2rem;
   }
 }
 
 @media (max-width: 600px) {
   body {
-    background-color: #fff;
+    background-color: var(--color-white);
     padding: 0;
   }
 }

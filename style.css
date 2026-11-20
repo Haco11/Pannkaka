@@ -180,7 +180,250 @@ ol {
   }
 }
 
-/* Responsive */
+.site {
+  width: 100%;
+  max-width: var(--container-width);
+  background-color: var(--color-white);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--size-md);
+  padding: var(--size-md) 5%;
+}
+
+.site-logo {
+  color: var(--color-primary);
+  font-size: var(--size-md);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-md);
+  list-style: none;
+  padding: 0;
+
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.start__hero {
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--color-white);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-text);
+    opacity: 0.45;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.start__hero-content {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  margin-inline: auto;
+  padding-block: var(--size-lg);
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    max-width: 600px;
+  }
+
+  p {
+    margin-top: var(--size-sm);
+    max-width: 500px;
+  }
+}
+
+.start__content {
+  width: 90%;
+  margin-inline: auto;
+}
+
+.start__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-md);
+  margin-block: var(--size-lg);
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.start__recipes {
+  margin-block: var(--size-lg);
+
+  h2 {
+    margin-bottom: var(--size-md);
+  }
+}
+
+.start__recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--size-md);
+}
+
+.recipe-card {
+  display: grid;
+  grid-template-areas: "card";
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-white);
+  text-decoration: none;
+
+  img,
+  &::after,
+  .recipe-card__content {
+    grid-area: card;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.3s ease;
+  }
+
+  &::after {
+    content: "";
+    z-index: 1;
+    background: linear-gradient(to top, rgb(34 34 34 / 85%), transparent 75%);
+  }
+
+  .recipe-card__content {
+    align-self: end;
+    z-index: 2;
+    padding: var(--size-md);
+  }
+
+  &:hover {
+    img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: var(--size-lg) 5%;
+  background-color: var(--color-muted);
+}
+
+.site-footer__content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: var(--size-lg);
+}
+
+.site-footer__brand {
+  p {
+    margin-top: var(--size-sm);
+    max-width: 250px;
+  }
+}
+
+.site-footer__nav,
+.site-footer__categories {
+  h2 {
+    font-size: 1.1rem;
+    margin-bottom: var(--size-sm);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+  }
+
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+  }
+}
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--size-sm);
+  margin-top: var(--size-lg);
+  padding-top: var(--size-md);
+  border-top: 1px solid rgb(34 34 34 / 20%);
+
+  a {
+    color: var(--color-text);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer__content {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .start__recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .site-header {
+    flex-direction: column;
+  }
+
+  .start__recipe-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1024px) {
   body {
     padding: 0 0.5rem 2rem;

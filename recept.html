@@ -12,15 +12,28 @@
     <a href="#main-content" class="skip-link"> Hoppa till huvudinnehållet </a>
 
     <div class="recept">
-      <header>
-        <img
-          src="./assests/Rectangle 1.png"
-          alt="Tunna pannkakor på en tallrik"
-          class="recept__image"
-        />
+      <header class="site-header">
+        <a href="index.html" class="site-logo">RECEPT</a>
+
+        <nav aria-label="Huvudmeny">
+          <ul class="site-nav">
+            <li>
+              <a href="recept.html" aria-current="page">Recept</a>
+            </li>
+            <li><a href="#">Om sajten</a></li>
+            <li><a href="#">Dela recept</a></li>
+          </ul>
+        </nav>
       </header>
       <main id="main-content" tabindex="-1">
         <article>
+          <header class="recept__header">
+            <img
+              src="./assests/Rectangle 1.png"
+              alt="Tunna pannkakor på en tallrik"
+              class="recept__image"
+            />
+          </header>
           <div class="recept__content">
             <section class="recept__intro">
               <h1>Enkelt recept på pannkakor</h1>
@@ -133,6 +146,40 @@
           </div>
         </article>
       </main>
+      <footer class="site-footer">
+        <div class="site-footer__content">
+          <div class="site-footer__brand">
+            <a href="index.html" class="site-logo">RECEPT</a>
+            <p>Enkla vardagsrecept som alla kan laga.</p>
+          </div>
+
+          <nav class="site-footer__nav" aria-label="Snabblänkar">
+            <h2>Snabblänkar</h2>
+            <ul>
+              <li><a href="index.html">Startsida</a></li>
+              <li><a href="recept.html">Recept</a></li>
+              <li><a href="#">Om sajten</a></li>
+              <li><a href="#">Dela recept</a></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer__categories" aria-label="Receptkategorier">
+            <h2>Kategorier</h2>
+            <ul>
+              <li><a href="#">Frukost</a></li>
+              <li><a href="#">Middag</a></li>
+              <li><a href="#">Efterrätt</a></li>
+              <li><a href="#">Fika</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Footer bottom -->
+        <div class="site-footer__bottom">
+          <p>© 2026 Haci Cömert</p>
+          <a href="#top">Till toppen ↑</a>
+        </div>
+      </footer>
     </div>
   </body>
 </html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startsida Recept</title>
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="site">
+      <header class="site-header">
+        <a href="index.html" class="site-logo">RECEPT</a>
+
+        <nav aria-label="Huvudmeny">
+          <ul class="site-nav">
+            <li><a href="recept.html">Recept</a></li>
+            <li><a href="#">Om sajten</a></li>
+            <li><a href="dela.html">Dela recept</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content" id="top">
+        <div class="dela__content">
+          <h1>Dela ditt recept</h1>
+
+          <form class="dela__form" action="#" method="GET">
+            <fieldset class="dela__group">
+              <legend>Om receptet</legend>
+
+              <div class="dela__field">
+                <label for="recipe-name">Receptets namn *</label>
+                <input
+                  type="text"
+                  id="recipe-name"
+                  name="recipe-name"
+                  placeholder="Ex. Pannkakor"
+                  required
+                  minlength="3"
+                  maxlength="60"
+                />
+              </div>
+
+              <div class="dela__field">
+                <label for="category">Kategori</label>
+                <select id="category" name="category">
+                  <option value="">Välj kategori</option>
+                  <option value="frukost">Frukost</option>
+                  <option value="middag">Middag</option>
+                  <option value="efterratt">Efterrätt</option>
+                  <option value="fika">Fika</option>
+                </select>
+              </div>
+
+              <div class="dela__field-row">
+                <div class="dela__field">
+                  <label for="time">Tid i minuter</label>
+                  <input
+                    type="number"
+                    id="time"
+                    name="time"
+                    min="1"
+                    max="600"
+                    placeholder="30"
+                  />
+                </div>
+
+                <div class="dela__field">
+                  <label for="portions">Antal portioner</label>
+                  <input
+                    type="number"
+                    id="portions"
+                    name="portions"
+                    min="1"
+                    max="10"
+                    placeholder="4"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="dela__group">
+              <legend>Svårighetsgrad</legend>
+
+              <div class="dela__radio-options">
+                <label>
+                  <input type="radio" name="difficulty" value="easy" />
+                  Lätt
+                </label>
+
+                <label>
+                  <input type="radio" name="difficulty" value="medium" />
+                  Medel
+                </label>
+
+                <label>
+                  <input type="radio" name="difficulty" value="hard" />
+                  Svår
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="dela__group">
+              <legend>Receptet</legend>
+
+              <div class="dela__field">
+                <label for="ingredients">Ingredienser *</label>
+                <textarea
+                  id="ingredients"
+                  name="ingredients"
+                  rows="5"
+                  placeholder="Skriv ingredienserna här..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="dela__field">
+                <label for="instructions">Gör så här *</label>
+                <textarea
+                  id="instructions"
+                  name="instructions"
+                  rows="5"
+                  placeholder="Beskriv hur receptet tillagas..."
+                  required
+                ></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset class="dela__group">
+              <legend>Om dig</legend>
+
+              <div class="dela__field">
+                <label for="name">Ditt namn</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Ditt namn"
+                />
+              </div>
+
+              <div class="dela__field">
+                <label for="email">E-post *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="namn@example.se"
+                  aria-describedby="email-error"
+                  required
+                />
+
+                <p class="dela__error" id="email-error">
+                  Ange en giltig e-postadress.
+                </p>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="dela__submit">Skicka recept</button>
+          </form>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__content">
+          <div class="site-footer__brand">
+            <a href="index.html" class="site-logo">RECEPT</a>
+            <p>Enkla vardagsrecept som alla kan laga.</p>
+          </div>
+
+          <nav class="site-footer__nav" aria-label="Snabblänkar">
+            <h2>Snabblänkar</h2>
+            <ul>
+              <li><a href="index.html">Startsida</a></li>
+              <li><a href="recept.html">Recept</a></li>
+              <li><a href="#">Om sajten</a></li>
+              <li><a href="dela.html">Dela recept</a></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer__categories" aria-label="Receptkategorier">
+            <h2>Kategorier</h2>
+            <ul>
+              <li><a href="#">Frukost</a></li>
+              <li><a href="#">Middag</a></li>
+              <li><a href="#">Efterrätt</a></li>
+              <li><a href="#">Fika</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p>© 2026 Haci Cömert</p>
+          <a href="#top">Till toppen</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
